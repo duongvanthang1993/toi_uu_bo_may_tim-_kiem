@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>toi uu tim kiem</title>
+</head>
+<body>
+<h2>toi uu tim kiem</h2>
+<script>
+
+    const nestedProducts = [
+        [{id: 1, name: "Laptop", price: 1500}, {id: 2, name: "Mouse", price: 20}],
+        [{id: 3, name: "T-Shirt", price: 15}, {id: 4, name: "Jeans", price: 50}]
+        // Tưởng tượng có hàng ngàn danh mục và hàng trăm ngàn sản phẩm ở đây
+    ];
+
+    const flatData = nestedProducts.flat()
+
+    // Hàm tìm kiếm và sắp xếp theo giá (Cách tiếp cận thảm họa)
+    function Quick_Short(arr, left = 0, right = arr.length - 1) {
+        if (left >= right)
+            return;
+
+        let pivotIndex = partition(arr, left, right);
+        Quick_Short(arr, left, pivotIndex - 1)
+        Quick_Short(arr, pivotIndex + 1, right)
+
+    }
+
+    function partition(arr, left, right) {
+        let pivot = arr[Math.floor((left + right) / 2)];
+        let i = left;
+        let j = right;
+        while (i <= j) {
+            while (arr[i].price < pivot.price) i++;
+            while (arr[j].price > pivot.price) j--;
+
+            if (i <= j) {
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+                i++;
+                j--;
+            }
+        }
+        return i;
+    }
+
+    function Binary_Search(arr, tagetPrice) {
+        let left = 0, right = arr.length - 1;
+        while (left <= right) {
+            let mid = Math.floor((left + right) / 2);
+            if (arr[mid].price === tagetPrice) return arr[mid];
+            if (arr[mid].price < tagetPrice) left = mid + 1;
+            else right = mid - 1;
+        }
+        return null;
+
+    }
+    console.time("OptimizedProcess");
+    const data = nestedProducts.flat();
+    Quick_Short(data); // Sắp xếp
+    const result = Binary_Search(data, 50); // Tìm kiếm
+    console.timeEnd("OptimizedProcess");
+
+
+    // --- KHU VỰC THỰC HÀNH CỦA HỌC VIÊN ---
+    // NHIỆM VỤ 1: Viết hàm "làm phẳng" (flatten) mảng lồng nhau thành mảng 1 chiều tối ưu.
+    // NHIỆM VỤ 2: Cài đặt một thuật toán sắp xếp hiệu suất cao (Quick Sort / Merge Sort).
+    // NHIỆM VỤ 3: Cài đặt thuật toán Binary Search để tìm kiếm sản phẩm theo giá hoặc ID.
+    // NHIỆM VỤ 4: Dùng console.time() đo lường và so sánh hiệu năng với Legacy Code.
+</script>
+</body>
+</html>
